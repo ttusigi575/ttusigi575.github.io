@@ -1,16 +1,40 @@
 <!DOCTYPE html>
-<html>
-  {% include head.html %}
-
-  <body>
-    {% include header.html %}
-
-    <div class="content-wrapper">
-      <div class="content-wrapper__inner">
-        {{ content }}
-      </div>
-
-      {% include footer.html %}
-    </div>
-  </body>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+<meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+{% if page.image %}<meta property="og:image" content="{{ page.image }}">{% endif %}
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f7f7f8;color:#222}
+a{text-decoration:none;color:inherit}
+.topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee}
+.topbar-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-size:24px;font-weight:900;letter-spacing:-.5px}
+.logo span{color:#346aff}
+.tagline{font-size:13px;color:#888}
+.topbar nav{margin-left:auto;font-size:14px;font-weight:700}
+.topbar nav a{margin-left:16px;color:#444}
+.main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.footer{border-top:1px solid #eee;background:#fff;padding:24px 20px;text-align:center;font-size:13px;color:#999}
+.post-title{font-size:30px;line-height:1.35;letter-spacing:-.5px;margin:8px 0 20px}
+.post-meta{font-size:13px;color:#999}
+.post-meta a{color:#346aff;font-weight:700}
+@media(max-width:640px){.tagline{display:none}.post-title{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="{{ site.baseurl }}/">알뜰 쇼핑 천국</a>
+<div class="tagline">최고의 가격으로 스마트한 쇼핑을 경험하세요!</div>
+<nav><a href="{{ site.baseurl }}/">최신 추천</a></nav>
+</div></header>
+<main class="main">{{ content }}</main>
+<footer class="footer">© {{ site.time | date: '%Y' }} 알뜰 쇼핑 천국 · 이 사이트의 상품 링크는 쿠팡 파트너스 활동의 일환으로 수수료를 제공받을 수 있습니다.</footer>
+</body>
 </html>
