@@ -1,2 +1,3 @@
 User-agent: *
-Allow:/
+Allow: /
+Sitemap: https://ttusigi575.github.io/sitemap.xml

@@ -28,6 +28,13 @@ a{text-decoration:none;color:inherit}
 @media(max-width:640px){.tagline{display:none}.post-title{font-size:24px}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta name="twitter:card" content="summary_large_image">
+{% if page.image %}<meta name="twitter:image" content="{{ page.image }}">{% endif %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"{% if page.date %}Article{% else %}WebSite{% endif %}","headline":{{ page.title | default: site.title | jsonify }},"name":{{ site.title | jsonify }},"url":"{{ site.url }}{{ page.url }}"{% if page.date %},"datePublished":"{{ page.date | date_to_xmlschema }}","author":{"@type":"Organization","name":{{ site.title | jsonify }},"url":"{{ site.url }}/about/"}{% endif %}}
+</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
@@ -36,6 +43,6 @@ a{text-decoration:none;color:inherit}
 <nav><a href="{{ site.baseurl }}/">최신 추천</a></nav>
 </div></header>
 <main class="main">{{ content }}</main>
-<footer class="footer">© {{ site.time | date: '%Y' }} 알뜰 쇼핑 천국 · 이 사이트의 상품 링크는 쿠팡 파트너스 활동의 일환으로 수수료를 제공받을 수 있습니다.</footer>
+<footer class="footer">© {{ site.time | date: '%Y' }} 알뜰 쇼핑 천국 · 이 사이트의 상품 링크는 쿠팡 파트너스 활동의 일환으로 수수료를 제공받을 수 있습니다.<br><a href="/about/">소개·선정 기준</a> · <a href="/privacy/">개인정보 처리방침</a></footer>
 </body>
 </html>

@@ -4,5 +4,12 @@ layout: default
 <article>
 <div class="post-meta">{{ page.date | date: "%Y년 %-m월 %-d일" }}{% if page.tags.size > 0 %} · {% for tag in page.tags %}<a href="{{ site.baseurl }}/tags/#{{ tag }}">#{{ tag }}</a> {% endfor %}{% endif %}</div>
 <h1 class="post-title">{{ page.title }}</h1>
+<p style="color:#666;font-size:14px">{{ site.title }} 편집 · 가격과 상품평은 글에 적힌 확인 날짜 기준이며, 구매 전 판매 페이지에서 최종 가격을 확인하세요. 선정 기준은 <a href="/about/">소개 페이지</a>에 공개돼 있습니다.</p>
 {{ content }}
+{% if site.related_posts.size > 0 %}
+<h2>관련 글</h2>
+<ul>
+{% for rp in site.related_posts limit:3 %}<li><a href="{{ rp.url }}">{{ rp.title }}</a></li>{% endfor %}
+</ul>
+{% endif %}
 </article>
