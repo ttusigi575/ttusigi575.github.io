@@ -30,7 +30,8 @@ sitemap:
     {% endunless %}
   {% endfor %}
   {% for page in site.pages %}
-    {% unless page.sitemap.exclude == "yes" or page.robots contains "noindex" %}
+    {% assign page_ext = page.url | split: "." | last %}
+    {% unless page.sitemap.exclude == "yes" or page.robots contains "noindex" or page.url contains ".xml" or page.url contains ".txt" or page.url contains ".js" or page.url contains ".css" or page.url contains ".json" or page.url contains ".ico" or page.url contains ".svg" or page.url contains ".png" or page.url contains ".jpg" %}
     <url>
       <loc>{{ site.url }}{{ page.url | remove: "index.html" }}</loc>
       {% if page.sitemap.lastmod %}

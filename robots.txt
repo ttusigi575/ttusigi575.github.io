@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /2024/
+Disallow: /2025/
+Disallow: /2026/2024-*
+Disallow: /2026/2025-*
 Sitemap: https://ttusigi575.github.io/sitemap.xml
